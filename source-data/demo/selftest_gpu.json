@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "sample_rate": 22050,
+    "duration_s": 7.059,
+    "channels": 1,
+    "synth_s": 39.787,
+    "rtf": 5.636,
+    "audio_path": "out\\tts_indextts2_20261225_000213_001.wav",
+    "file_bytes": 311340,
+    "engine": "indextts2",
+    "voice": "default",
+    "speed": 1.0,
+    "text_chars": 62,
+    "wall_ms": 187945.3
+  }
+}
