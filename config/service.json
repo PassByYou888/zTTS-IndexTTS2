@@ -1,0 +1,48 @@
+{
+  "app": "TTS",
+  "endpoint": "ipc:tts",
+  "data_root": "",
+  "out_dir": "${TTS_LAB_ROOT}/out",
+  "log_dir": "${TTS_LAB_ROOT}/logs",
+  "default_engine": "indextts2",
+  "max_text_chars": 2000,
+  "worker_start_timeout_s": 240,
+  "worker_call_timeout_s": 300,
+  "engines": {
+    "indextts2": {
+      "title": "IndexTTS-2 (bilibili index-tts, emotion/duration-controllable cloning)",
+      "upstream": "https://github.com/index-tts/index-tts",
+      "license": "Bilibili IndexTTS Model License (weights); Apache-2.0 (code)",
+      "adapter": "indextts",
+      "enabled": true,
+      "python": "${TTS_LAB_ROOT}/envs/indextts/Scripts/python.exe",
+      "repo_dir": "${TTS_LAB_ROOT}/repos/index-tts",
+      "model_dir": "${TTS_LAB_ROOT}/models/indextts2",
+      "required_files": [
+        "gpt.pth",
+        "s2mel.pth",
+        "bpe.model",
+        "hf_cache/semantic_codec_model.safetensors",
+        "hf_cache/campplus_cn_common.bin",
+        "hf_cache/bigvgan/config.json",
+        "hf_cache/bigvgan/bigvgan_generator.pt"
+      ],
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "notes": "Tested locally on GPU (CUDA GPU, torch 2.6.0+cu124): selftest and LingoFuse smoke pass; weights under Bilibili IndexTTS Model License",
+      "device": "cuda",
+      "use_fp16": false,
+      "default_prompt": "${REPO_ROOT}/engines/CosyVoice/asset/cross_lingual_prompt.wav",
+      "default_voice": "default",
+      "voices": [
+        {
+          "id": "default",
+          "name": "Default reference voice"
+        }
+      ],
+      "call_timeout_s": 900
+    }
+  }
+}
