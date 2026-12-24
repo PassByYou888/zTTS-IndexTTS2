@@ -1,5 +1,5 @@
 program _1637_ZTTS_IndexTTS2_Batch;
-{ _1637_ZTTS_IndexTTS2_Batch - zTTS-IndexTTS2 Batch Reader (Lazarus + FPC + LCL).
+{ _1637_ZTTS_IndexTTS2_Batch - zTTS-IndexTTS2 Batch (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-IndexTTS2 Batch Reader';
+  Application.Title := 'IndexTTS2 Emotion Studio - Series Queue';
   Application.CreateForm(TZTTSBatchForm, ZTTSBatchForm);
   Application.Run;
   ExitCode := GDemoExitCode;

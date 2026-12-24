@@ -96,15 +96,18 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 - Model weights, virtual environments and the LingoFuse native DLLs are not stored in Git.
 - **License limits:** weights under the bilibili Model Use License; MaskGCT semantic codec is CC-BY-NC-4.0 (non-commercial).
 
-## Lazarus GUI demos (5)
+## Lazarus GUI demos (8, distinct showcase themes)
 
-Besides the CLI self-test, this repository ships five Lazarus + FPC (LCL) native Windows GUI demos, all using the same LingoFuse `ipc:tts` protocol:
+Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **IndexTTS2 Emotion Studio** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1635_ZTTS_IndexTTS2_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder.
-- `_1636_ZTTS_IndexTTS2_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click.
-- `_1637_ZTTS_IndexTTS2_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right.
-- `_1638_ZTTS_IndexTTS2_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details.
-- `_1639_ZTTS_IndexTTS2_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready).
+- `_1635_ZTTS_IndexTTS2_Studio` (Emotion Dubbing Desk / 情绪配音台): Single-sentence voice workbench
+- `_1636_ZTTS_IndexTTS2_Presets` (Mood Cards / 情绪场景卡): Scene preset deck
+- `_1637_ZTTS_IndexTTS2_Batch` (Series Queue / 剧集批量台): Batch reading queue
+- `_1638_ZTTS_IndexTTS2_Voices` (Voice Palette / 声线试色间): Voice audition room
+- `_1639_ZTTS_IndexTTS2_Diag` (Emotion Engine Health / 情绪引擎体检): Engine health station
+- `_1661_ZTTS_IndexTTS2_Duel` (Mood Duel / 情绪声线对决): A/B voice duel
+- `_1662_ZTTS_IndexTTS2_Teleprompter` (Dubbing Prompter / 配音提词器): Cue prompter
+- `_1663_ZTTS_IndexTTS2_ScriptMaker` (Mood Script Maker / 情绪旁白工坊): Script builder
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 

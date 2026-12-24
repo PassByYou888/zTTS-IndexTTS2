@@ -1,5 +1,5 @@
 program _1638_ZTTS_IndexTTS2_Voices;
-{ _1638_ZTTS_IndexTTS2_Voices - zTTS-IndexTTS2 Voice Preview (Lazarus + FPC + LCL).
+{ _1638_ZTTS_IndexTTS2_Voices - zTTS-IndexTTS2 Voices (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-IndexTTS2 Voice Preview';
+  Application.Title := 'IndexTTS2 Emotion Studio - Voice Palette';
   Application.CreateForm(TZTTSVoicesForm, ZTTSVoicesForm);
   Application.Run;
   ExitCode := GDemoExitCode;

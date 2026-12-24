@@ -1,6 +1,6 @@
 # Demos Overview (1529)
 
-This repository ships one Pascal CLI self-test `1529`. It synthesizes speech through LingoFuse App `TTS` (endpoint `ipc:tts`), plus five Lazarus + FPC (LCL) desktop GUI demos in the 1600 series; all programs exercise the shipped Pascal client units end to end through LingoFuse App `TTS` (endpoint `ipc:tts`).
+This repository ships one Pascal CLI self-test `1529`. It synthesizes speech through LingoFuse App `TTS` (endpoint `ipc:tts`), plus eight Lazarus + FPC (LCL) desktop GUI demos in the 1600 series (5 core workbenches + 3 showcase roles); all programs exercise the shipped Pascal client units end to end through LingoFuse App `TTS` (endpoint `ipc:tts`).
 
 ## Architecture
 
@@ -32,3 +32,21 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 ## Evidence
 
 The CLI evidence is the result JSON, run log and synthesized WAV under `source-data/demo/`. Each GUI demo also supports `--auto --shot`, which writes `_result.json`, `_run.log` into `demos/pascal/Binary/` and a real window screenshot `_screen.png` into its project folder. See `demos/pascal/README.md` for click paths and `demos/pascal/LEDGER.md` for ids.
+
+## Lazarus + FPC native GUI demos (8, distinct showcase themes)
+
+Besides the CLI self-test, this repository ships eight standalone Lazarus / FPC (LCL) desktop GUI demos built around the **IndexTTS2 Emotion Studio** theme.
+
+- All eight share one LingoFuse `TTS` / `ipc:tts` endpoint, `TTSGui.Core.pas`, and the same `.lfm` + `.pas` development route, while each has its own palette, gradient header artwork, layout and workflow: 5 core workbenches (Studio / Presets / Batch / Voices / Diag) plus 3 showcase roles for this repository (Duel, Teleprompter, ScriptMaker).
+- Every form is a complete `.lfm` design file paired with a `.pas` unit holding only event handlers and business logic; `.lfm` and `.pas` are text-edited, then compiled, run, screenshotted and refined without an IDE designer and without batch-creating standard controls at runtime.
+- Body text is >= 12pt; each window states brand, purpose and click path at the top; user-visible paths show file names only.
+- Sources and Lazarus projects live under `demos\pascal\_<id>_...\`; executables are built into `demos\pascal\Binary\`. Each supports `--auto` (writes `_result.json` / `_run.log`) and `--shot` (`_screen.png`).
+
+- **`_1635_ZTTS_IndexTTS2_Studio`** — Emotion Dubbing Desk / 情绪配音台: Single-sentence voice workbench Click path: edit text -> pick voice/speed -> [Synthesize & Play] -> [Play] / [Open Folder]. Auto: --auto synthesizes the first sample and writes result/log/screenshot.
+- **`_1636_ZTTS_IndexTTS2_Presets`** — Mood Cards / 情绪场景卡: Scene preset deck Click path: pick preset -> edit copy -> pick voice/speed -> [Generate Local Dub] -> [Play Last] / [Open Folder]. Auto: --auto loads the first scene and generates it.
+- **`_1637_ZTTS_IndexTTS2_Batch`** — Series Queue / 剧集批量台: Batch reading queue Click path: one line per item -> pick voice/speed -> [Start Batch Synthesis] -> queue/log -> [Play Last] / [Open Folder]. Auto: --auto runs the built-in queue.
+- **`_1638_ZTTS_IndexTTS2_Voices`** — Voice Palette / 声线试色间: Voice audition room Click path: pick voice -> edit audition sample -> [Preview Selected Voice] -> [Play Last] / [Open Folder]. Auto: --auto auditions the default voice.
+- **`_1639_ZTTS_IndexTTS2_Diag`** — Emotion Engine Health / 情绪引擎体检: Engine health station Click path: [Run All Checks] -> inspect PASS/FAIL and service info -> optional [Ping]. Auto: --auto runs all 8 checks and screenshots the report.
+- **`_1661_ZTTS_IndexTTS2_Duel`** — Mood Duel / 情绪声线对决: A/B voice duel Click path: pick voice A and B -> edit the shared line -> [Start A/B Duel] -> [Play A] / [Play B]. Auto: --auto runs both sides A then B.
+- **`_1662_ZTTS_IndexTTS2_Teleprompter`** — Dubbing Prompter / 配音提词器: Cue prompter Click path: edit the large prompt -> pick voice/speed -> [Cue & Synthesize] -> [Play Result]. Auto: --auto loads the sample cue and synthesizes it.
+- **`_1663_ZTTS_IndexTTS2_ScriptMaker`** — Mood Script Maker / 情绪旁白工坊: Script builder Click path: fill four fields -> [Build Script] -> review/edit preview -> [Synthesize Script] -> play. Auto: --auto fills the sample fields and synthesizes the script.

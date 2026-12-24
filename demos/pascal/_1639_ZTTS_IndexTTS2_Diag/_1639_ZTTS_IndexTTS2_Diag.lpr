@@ -1,5 +1,5 @@
 program _1639_ZTTS_IndexTTS2_Diag;
-{ _1639_ZTTS_IndexTTS2_Diag - zTTS-IndexTTS2 Diagnostics (Lazarus + FPC + LCL).
+{ _1639_ZTTS_IndexTTS2_Diag - zTTS-IndexTTS2 Diag (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-IndexTTS2 Diagnostics';
+  Application.Title := 'IndexTTS2 Emotion Studio - Emotion Engine Health';
   Application.CreateForm(TZTTSDiagForm, ZTTSDiagForm);
   Application.Run;
   ExitCode := GDemoExitCode;

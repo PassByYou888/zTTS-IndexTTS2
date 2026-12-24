@@ -1,5 +1,5 @@
 program _1635_ZTTS_IndexTTS2_Studio;
-{ _1635_ZTTS_IndexTTS2_Studio - zTTS-IndexTTS2 Voice Studio (Lazarus + FPC + LCL).
+{ _1635_ZTTS_IndexTTS2_Studio - zTTS-IndexTTS2 Studio (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-IndexTTS2 Voice Studio';
+  Application.Title := 'IndexTTS2 Emotion Studio - Emotion Dubbing Desk';
   Application.CreateForm(TZTTSStudioForm, ZTTSStudioForm);
   Application.Run;
   ExitCode := GDemoExitCode;
